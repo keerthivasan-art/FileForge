@@ -1,0 +1,26 @@
+<dialog id="lab">
+<div class="bar"><h3>Smart tools</h3><button id=labClose>Close</button></div>
+<div id=labLayout>
+<div id=labBoard><div id=labBlank><div class=mono>Printroom / 05</div><h2>Start with a file</h2><p class=hint id=labAccept></p><button id=labBrowse>＋ Choose file</button></div><canvas id=labView hidden></canvas><textarea id=labText hidden aria-label="Editable recognized text"></textarea></div>
+<aside>
+<label>Tool<select id=labMode><option value=scan>Document scanner</option><option value=ocr>Extract text</option><option value=cut>Remove background</option><option value=sign>Transparent signature</option><option value=photo>Passport photo</option><option value=college>College submission</option><option value=resume>Résumé PDF optimizer</option></select></label>
+<div id=labHelp class=hint></div>
+<div class=tools><button id=labPick>Choose file</button><button id=labUse>Use selected image</button><input id=labFile type=file hidden></div>
+<div class=caption id=labName>No file selected</div>
+<label data-show="ocr">Language<select id=labLang><option value=eng>English</option><option value=tam>Tamil</option><option value=eng+tam>English + Tamil</option></select></label>
+<label data-show="scan">Scan style<select id=labStyle><option value=gray>Grayscale</option><option value=bw>Black & white</option><option value=color>Color</option></select></label>
+<label data-show="scan sign cut">Sensitivity<input type=range id=labStrength min=1 max=100 value=50></label>
+<label data-show="photo">Photo size<select id=labSize><option value="413,531">35 × 45 mm</option><option value="600,600">2 × 2 inches</option></select></label>
+<label data-show="college">Template<select id=labType><option>Photo</option><option>Signature</option><option>Certificate</option><option>Custom</option></select></label>
+<label data-show="college">Width in px<input type=number id=labW min=20 max=4000 value=350></label>
+<label data-show="college">Height in px<input type=number id=labH min=20 max=4000 value=450></label>
+<label data-show="college">Maximum KB<input type=number id=labKB min=1 max=5000 value=100></label>
+<label data-show="college">Fit<select id=labFit><option value=cover>Fill and crop</option><option value=contain>Fit with margins</option></select></label>
+<label data-show="photo college">Zoom<input type=range min=100 max=300 value=100 id=labZoom></label>
+<label data-show="photo college">Horizontal<input type=range id=labX value=50></label>
+<label data-show="photo college">Vertical<input type=range id=labY value=50></label>
+<label data-show="scan ocr">Trim edges (%)<input type=range min=0 max=24 id=labTrim value=0></label>
+<button data-show="scan ocr" id=labRotate>Rotate 90°</button>
+<div id=labStatus class=hint role=status></div>
+<button id=labRun>Process</button><div class=tools><a id=labSave hidden>Download</a><button id=labPdf hidden>Save as PDF</button></div>
+</aside></div></dialog>

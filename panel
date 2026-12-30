@@ -1,0 +1,22 @@
+<main id=docs hidden>
+<section>
+<div class=bar><strong id=total>0 pages</strong><div class=tools><button id=clearPages>Clear all</button><button id=addPages>＋ Add files</button></div></div>
+<div id=board>
+<div id=welcome><svg viewBox="0 0 180 142" style="width:180px;height:142px"><g stroke="#203c37" stroke-width="2"><rect x="22" y="25" width="79" height="98" rx="5" fill="#edb458" transform="rotate(-14 62 74)"/><rect x="82" y="23" width="78" height="100" rx="5" fill="#7abbad" transform="rotate(15 121 73)"/><path fill="#fffdf6" d="M48 12h65l21 21v94H48z"/><path fill="#ff6439" d="M113 12v21h21Z"/><path d="M62 47h56M62 56h44M62 65h52"/></g><rect x="59" y="79" width="63" height="33" rx="4" fill="#ff6439"/><text x="90" y="103" fill="#192d2d" font-size="21" font-weight="bold" text-anchor="middle">PDF</text></svg>
+<h2>Assemble your pages</h2><div class=hint>Drop PDFs and images here, then arrange them in order.</div><button id=choosePages>Choose files</button><small>PDF · PNG · JPG · WebP</small></div>
+<div id=pages></div></div>
+<footer><span>● Processed on this device</span><span>Up to 100 pages</span></footer></section>
+<aside><h3>PDF workbench</h3>
+<label>Export as <select id=kind><option value=pdf>Combined PDF</option><option value=compact>Compress PDF</option><option value=split>Split PDFs · ZIP</option><option value=png>PNG files · ZIP</option><option value=jpeg>JPG files · ZIP</option></select></label>
+<div class=caption>Page selection</div>
+<input id=ranges type=text aria-label="Page numbers" placeholder="All pages or 1-3, 5, 8"><div class=hint>Numbers follow the current layout. Enter pages in the order you want to export.</div>
+<label id=resolution hidden>Image resolution<select id=dpi><option>96</option><option selected>150</option><option>200</option></select></label>
+<div hidden id=compactOpts><label>Scan quality<select id=scanLevel><option value="96">Small · 96 DPI</option><option selected value="125">Balanced · 125 DPI</option><option value="160">Fine · 160 DPI</option></select></label><p class=hint>For scans. Smaller output flattens pages into images and removes searchable text, links and forms. Keep your original.</p></div><div class=caption>File name</div><input id=outName type=text aria-label="Output name" value="Printroom" maxlength=70>
+<div id=msg class=hint role=status>Use the arrows to move pages. Rotate or remove any page before exporting.</div>
+<progress id=docProgress aria-label="PDF processing" hidden></progress><button id=exportPages>Export PDF ↓</button><a id=savePages hidden>Download</a>
+</aside></main><input type=file accept=".pdf,image/png,image/jpeg,image/webp" multiple id=pdfInput hidden>
+<dialog id=drawer><div class=bar><h3>My workspace</h3><button id=exitDrawer>Close</button></div>
+<div class=caption>Favorite tools</div><div class=hint>Star a tool to move it to the front. Select its name to open it.</div><div id=stars class=tools></div>
+<div class=caption>My image presets</div><div class=tools><input id=presetName placeholder="Preset name" aria-label="Preset name" maxlength=35><button id=storePreset>Save settings</button></div>
+<div class=hint id=saveHint>Watermark text and filenames stay out of saved presets.</div><div id=custom></div>
+<div class=caption>Recent conversions</div><div class=hint>Last 30 batches on this browser. No files are stored.</div><ol id=entries></ol><button id=eraseLog>Clear history</button><div id=storageWarning role=status class=hint></div></dialog>

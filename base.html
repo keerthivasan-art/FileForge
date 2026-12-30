@@ -1,0 +1,260 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>FileForge — Printroom</title>
+<style>
+*{box-sizing:border-box}body{--paper:#fffdf6;--ink:#192d2d;--muted:#576864;--edge:#d6dad1;--grid:#dfeae5;--rule:#24594e13;--pop:#ff6439;--selected:#ffeadc;--sub:#f1f1e8;margin:0;background:var(--paper);color:var(--ink);font:14px 'Segoe UI',Arial,sans-serif}
+body:not(.light){--paper:#172528;--ink:#f9f4e9;--muted:#b9cbc4;--edge:#394a49;--grid:#101e1f;--rule:#acd5c210;--selected:#753521;--sub:#223535;color-scheme:dark}
+[hidden]{display:none!important}header,.bar,nav,button,.file,.strip,.tools,label,footer,.choices,.row,#submission,.brand{display:flex;align-items:center;gap:9px}
+header,.bar,footer{justify-content:space-between}header{padding:0 3%;height:72px;border-bottom:1px solid var(--ink)}.brand{font-size:25px;letter-spacing:-1.4px;font-weight:850}.brand svg{width:35px;height:35px}
+svg{width:17px;height:17px;flex:none}button,select,input{color:inherit;background:transparent;border:1px solid var(--edge);border-radius:7px;padding:10px;font:inherit;min-width:0}button,select{cursor:pointer;font-weight:600}button{justify-content:center;font-size:13px}button:hover,button[aria-pressed=true],button.active{border-color:var(--pop);background:var(--selected)}button:active{transform:translateY(1px)}nav{gap:0;height:100%}nav button{border:none;border-radius:0;height:100%;padding:0 22px;font-size:14px}nav button.on{background:transparent;box-shadow:inset 0 -4px var(--pop)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,27vw,410px);min-height:calc(100vh - 72px)}
+section{display:flex;flex-direction:column;min-width:0}aside{border-left:1px solid var(--ink);padding:23px;display:flex;flex-direction:column;gap:16px}
+.bar{padding:12px 22px;flex-wrap:wrap}.mono,small,footer,.caption{font:11px/1.4 Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+#drop{position:relative;flex:1;min-height:418px;display:grid;place-items:center;text-align:center;padding:32px 18px;background:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px),var(--grid);background-size:24px 24px;border-block:1px solid var(--edge)}
+#drop:before{content:'';position:absolute;inset:16px;pointer-events:none;background:linear-gradient(currentColor,currentColor) left top,linear-gradient(currentColor,currentColor) left bottom,linear-gradient(currentColor,currentColor) right top,linear-gradient(currentColor,currentColor) right bottom;background-size:14px 1px;background-repeat:no-repeat;border-inline:1px solid;mask:linear-gradient(black 14px,transparent 14px calc(100% - 14px),black 0);opacity:.6}
+#drop.over{box-shadow:inset 0 0 0 4px var(--pop)}.poster{width:min(300px,70vw);height:auto;filter:drop-shadow(3px 8px 6px #19373033);transition:transform .4s}.poster:hover{transform:rotate(-4deg) scale(1.05)}
+h1,h2,h3,p{margin:0}h2{font:normal clamp(31px,3vw,49px) Georgia,serif;letter-spacing:-1.7px;margin:12px 0 8px}
+h3{font-size:22px;letter-spacing:-.8px}#browse,#go{background:var(--pop);color:#241d17;border:1px solid #412514;padding:14px 22px;font-size:15px;box-shadow:0 3px #332a21}
+#browse{margin:22px auto 0}#go{margin-top:auto}#go:hover,#browse:hover{background:#ff8659}
+.tools{flex-wrap:wrap}.tools label{font-size:12px}select,option,input[type=text],input[type=number]{background:var(--paper)}input[type=range]{padding:0;accent-color:var(--pop);flex:1;width:100%}
+aside label{justify-content:space-between;font-size:13px;font-weight:600}aside select,aside input[type=number]{width:44%}aside .bar{padding:0}
+.choices,.row,#submission{gap:5px}.choices button,.row button,#submission button{padding:10px 4px;flex:1;font-size:12px}
+.row button,#submission button{flex-direction:column;gap:5px}.row svg,#submission svg{width:20px;height:20px}
+.caption{padding-top:16px;border-top:1px solid var(--edge);font-weight:bold}.hint,#note{line-height:1.45;color:var(--muted);font-size:13px}#note:empty{display:none}
+.strip{padding:15px 22px;justify-content:space-between}#queue{display:flex;gap:12px;overflow:auto;padding:0 22px 12px;max-width:100%}.file{border:1px solid var(--edge);padding:8px;border-radius:8px;flex:none;background:var(--sub);flex-wrap:wrap;max-width:100%}.file.selected{border-color:var(--pop)}.file img{width:44px;height:44px;object-fit:cover;cursor:pointer;border-radius:4px}.file span{max-width:230px;overflow-wrap:anywhere}.file small{display:block;font-size:10px;letter-spacing:0}.file a{color:inherit}.file button{padding:7px}
+footer{padding:12px 22px;border-top:1px solid var(--edge);font-size:10px}.dot{color:#279b71}.light #theme{background:var(--sub)}
+canvas{max-width:95%;max-height:52vh;box-shadow:0 8px 22px #112a2333;background:repeating-conic-gradient(#eee 0 25%,white 0 50%) 0/20px 20px}
+dialog{background:var(--paper);color:var(--ink);width:min(740px,95vw);border:none;border-radius:14px;padding:22px}
+dialog::backdrop{background:#0c1428aa}.stage{position:relative;margin:16px auto;background:#ddd;overflow:hidden}
+.stage img{display:block;width:100%;height:100%;object-fit:contain}#afterPic{position:absolute;inset:0}#line{position:absolute;top:0;bottom:0;width:2px;background:var(--pop)}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid}#drop{min-height:320px}.poster{width:200px}nav button{padding:0 10px}.bar{padding:12px}.tools{gap:6px}.tools input{width:130px}}
+@media(max-width:620px){header{flex-wrap:wrap;height:auto;padding:10px 14px 0}nav{width:100%;order:3;height:44px}nav button{flex:1;font-size:12px;padding:0 3px}.bar>.mono{display:none}.tools{width:100%;justify-content:center}.tools input{width:100%}.file span{max-width:145px}footer{letter-spacing:0;font-size:9px}.strip{padding:12px}.brand{font-size:22px}#queue{padding-inline:12px}}
+</style>
+<body class=light><header><div class=brand><svg viewBox="0 0 40 40"><path fill="#ff6439" d="M0 5h40l-8 10H0zm0 13h28l-8 10H0zm0 13h16L8 40H0z"/></svg>FileForge</div><nav><button><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-right" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg> Convert</button><button><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minimize-2" aria-hidden="true"><path d="m14 10 7-7"></path><path d="M20 10h-6V4"></path><path d="m3 21 7-7"></path><path d="M4 14h6v6"></path></svg> Compress</button><button><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scaling" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M14 15H9v-5"></path><path d="M16 3h5v5"></path><path d="M21 3 9 15"></path></svg> Resize</button></nav><div class=toolsX><button id=workspace>★ My tools</button><button id=theme aria-label="Switch theme"></button></div></header>
+<main><section><div class=bar><span class=mono id=canvasLabel>01 / Canvas</span><div class=tools><label><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-crop" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path></svg> <select aria-label="Center crop" id=crop><option value="0">Original</option><option value="1">Square</option><option value="0.7777777778">35 × 45</option><option value="1.77777778">16:9</option><option value="3">3:1</option></select></label><button id=rotate>Rotate 0°</button><input id=stamp type=text maxlength=44 aria-label="Watermark" placeholder="Watermark text"></div></div>
+<div id=drop><div id=empty>
+<svg class=poster viewBox="0 0 320 210" aria-label="Illustrated stack of coastal landscape prints">
+<g transform="rotate(13 160 100)"><rect x="64" y="26" width="225" height="158" fill="#ff6737"/><path d="M75 34h200v140H75z" fill="none" stroke="#ffc892" stroke-dasharray="3 4"/></g>
+<g transform="rotate(-14 160 103)"><path fill="#193f43" d="M34 30h230v158H34z"/><path fill="#8ebeb5" d="M42 38h214v142H42z"/></g>
+<g transform="rotate(-4 160 105)"><path fill="#fffaf0" stroke="#ded9c8" d="M46 24h228v164H46z"/>
+<path fill="#f9ce85" d="M54 32h212v132H54z"/><circle cx="198" cy="76" r="33" fill="#fc562b"/>
+<path fill="#dc7748" d="M54 74l55-21 45 38 38 13 74-33v58H54z"/>
+<path fill="#226968" d="M54 71l45 4 20 16 24 5 28 19 95-24v73H54z"/>
+<path fill="#81c6ba" d="M54 113h212v51H54z"/><path fill="#fff4d4" d="M169 118h64l-38 3 25 3-59 2 30-4zm-57 24l45-4 37 2-45 1z"/>
+<path fill="#123b3d" d="M54 92l49 18 12 11 33 9-47 2 17 13 20 4 27 15H54zm212 8l-40 11-14 8 54 3zm0 30l-28 11-8 12-32 11h68z"/>
+<path fill="#fef8dc" d="M99 84h14v25H99zM96 83l10-9 10 9z"/><path stroke="#183e40" stroke-width="2" d="M134 54q5-1 8 4 1-5 7-6m-7 13q4-2 7 2 2-4 6-4" fill="none"/>
+<path stroke="#173b3e" d="M55 176h89m99 0h22"/><circle cx="233" cy="176" r="4" fill="#ff6439"/></g></svg>
+<h2>Drop your images here</h2><small>JPG · PNG · WebP &nbsp; / &nbsp; 20 MB each</small><button id=browse><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Choose images</button></div><canvas id=proof hidden></canvas><input id=picker type=file accept="image/jpeg,image/png,image/webp" multiple hidden></div>
+<div class=strip><b id=countLabel>Filmstrip · 0 files</b><button id=more><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Add files</button></div><div id=queue></div>
+<footer><span><b class=dot>●</b> Local processing</span><span id=dimensions>Up to 20 images</span></footer></section>
+<aside><div class=bar><h3>Export settings</h3><button id=reset><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg> Reset</button></div>
+<label>Format <select id=fmt><option>WebP</option><option>JPG</option><option>PNG</option></select></label>
+<label id=w>Width (px)<input type=number min=1 max=8000 id=widthBox value=1080></label>
+<label id=q>Quality <input type=range min=5 max=100 value=85 id=quality><output></output></label>
+<label>Size limit (KB)<input type=number min=1 max=20000 id=limit placeholder="Auto"></label><div class=choices><button>50 KB</button><button>100 KB</button><button>200 KB</button><button>Clear</button></div>
+<div class=caption>Quick presets</div><div class=row><button><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg> Web</button><button><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scan" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg> Social</button><button><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg> PNG</button></div>
+<div class=caption>College uploads</div><div id=submission><button><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-contact" aria-hidden="true"><path d="M16 2v2"></path><path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"></path><path d="M8 2v2"></path><circle cx="12" cy="10" r="3"></circle><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg> Photo</button><button><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pen-tool" aria-hidden="true"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"></path><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"></path><path d="m3 3 6.586 6.586"></path><circle cx="11" cy="11" r="2"></circle></svg> Signature</button><button><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg> Certificate</button></div>
+<div class=hint id=summary></div><div role=status id=note></div><div id=batch><input id=prefixBox type=text maxlength=60 placeholder="Batch name (optional)" aria-label="Batch filename prefix"><button hidden id=zipAll>Download ZIP</button></div><progress id=batchProgress hidden aria-label="Image conversion"></progress><button id=go></button></aside></main>
+<dialog id=compareBox><div style="display:flex;justify-content:space-between;align-items:center"><strong>Original / Result</strong><button id=closeBtn>Close</button></div><div class=stage><img id=beforePic alt="Original"><img id=afterPic alt="Result"><div id=line></div></div><input type=range aria-label="Compare images" id=divider><small id=details></small></dialog>
+<script>
+let angle=0,current=null
+more.onclick=()=>picker.click()
+function paint(){
+ const im=current?.img
+ countLabel.textContent='Filmstrip · '+files.length+(files.length===1?' file':' files')
+ empty.hidden=!!im;proof.hidden=!im?.naturalWidth
+ dimensions.textContent=im?'Loading preview…':'Up to 20 images'
+ canvasLabel.textContent=im?'Preview '+(files.indexOf(current)+1)+' / '+files.length:'01 / Canvas'
+ files.forEach(it=>it.img.parentElement.classList.toggle('selected',it===current))
+ const r=+crop.value
+ summary.textContent=(r?'Center crop · ':'')+(mode===2?widthBox.value+' px wide · ':'')+fmt.value+(limit.value?' · ≤ '+limit.value+' KB':'')+' · Applies to all files'
+ if(!im?.naturalWidth)return
+ const W=angle%180?im.naturalHeight:im.naturalWidth,H=angle%180?im.naturalWidth:im.naturalHeight,R=r||W/H,cw=Math.min(W,H*R),ch=cw/R
+ const scale=Math.min(1450/cw,960/ch,1)
+ proof.width=Math.max(1,Math.round(cw*scale));proof.height=Math.max(1,Math.round(ch*scale))
+ const ctx=proof.getContext('2d'),x=proof.width,y=proof.height
+ if(['JPG','BMP'].includes(fmt.value)){ctx.fillStyle='white';ctx.fillRect(0,0,x,y)}
+ ctx.save();ctx.translate(x/2,y/2);ctx.scale(x/cw,y/ch);ctx.rotate(angle*Math.PI/180);ctx.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2);ctx.restore()
+ if(stamp.value){ctx.font='bold '+Math.max(1,Math.round(Math.min(x,y)*.05))+'px Arial';ctx.textAlign='right';ctx.fillStyle='#ffffffdf';ctx.shadowColor='#000';ctx.shadowBlur=4;ctx.fillText(stamp.value,x*.96,y*.94,x*.9)}
+ const target=mode===2?+widthBox.value:Math.round(cw)
+ dimensions.textContent=(mode!==2&&limit.value?'Max ':'')+target+' × '+Math.max(1,Math.round(target/R))+' px'
+}
+const hosted=location.hostname==='127.0.0.1'&&location.port==='5075'
+if(hosted)for(const name of ['AVIF','BMP','TIFF'])fmt.add(new Option(name,name))
+function slide(){line.style.left=divider.value+'%';afterPic.style.clipPath='inset(0 0 0 '+divider.value+'%)'}
+divider.oninput=slide;closeBtn.onclick=()=>compareBox.close()
+function defaults(){angle=0;rotate.textContent='Rotate 0°';crop.selectedIndex=0;stamp.value=limit.value='';quality.value=85;widthBox.value=1080;fmt.selectedIndex=0}
+reset.onclick=()=>{defaults();setMode(0)}
+rotate.onclick=()=>{angle=(angle+90)%360;rotate.textContent='Rotate '+angle+'°';refresh()}
+crop.onchange=stamp.oninput=()=>refresh()
+function cap(){
+ if(limit.value&&fmt.selectedIndex>1)fmt.value='JPG'
+ refresh()
+}
+limit.oninput=cap
+document.querySelectorAll('.choices button').forEach((t,i)=>t.onclick=()=>{limit.value=[50,100,200,''][i];cap()})
+document.querySelectorAll('#submission button').forEach((t,i)=>t.onclick=()=>{
+ defaults();setMode(i===2?1:2);fmt.value='JPG';limit.value=[100,50,200][i];crop.selectedIndex=[2,4,0][i];widthBox.value=[350,600,1080][i];quality.value=95;refresh()
+ note.textContent='Check portal limits. '+(i===2?'Dimensions may decrease to fit the limit.':'Center crop enabled. Compare the result before submitting.')
+})
+
+const $=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')], files=[], actions=['Convert','Compress','Resize']
+let mode=0,busy=false
+const presets=[...document.querySelectorAll('.row button')]
+let previous=''
+function refresh(){
+ batchProgress.hidden=true
+ const state=[mode,angle,crop.value,stamp.value,limit.value,fmt.value,quality.value,widthBox.value].join('|')
+ if(previous!==state){
+ for(const it of files){if(!it.a.hidden){URL.revokeObjectURL(it.a.href);it.blob=null;it.a.hidden=it.view.hidden=true;it.info.textContent=size(it.f.size)}}
+ note.textContent=''
+ }
+ previous=state
+ paint()
+ for(let j=2;j<fmt.options.length;j++)fmt.options[j].disabled=!!limit.value||mode===1
+ document.querySelectorAll('.choices button').forEach((b,i)=>b.classList.toggle('active',i<3&&parseInt(b.textContent)===+limit.value))
+
+ presets.forEach((p,i)=>p.setAttribute('aria-pressed',!angle&&!stamp.value&&!limit.value&&!crop.selectedIndex&&[mode===0&&fmt.value==='WebP'&&quality.value==='80',mode===2&&fmt.value==='JPG'&&quality.value==='90'&&widthBox.value==='1080',mode===0&&fmt.value==='PNG'][i]))
+ q.hidden=['PNG','BMP','TIFF'].includes(fmt.value);q.firstChild.textContent=limit.value?'Max quality ':'Quality ';w.hidden=mode!==2
+ window.syncZip?.();$('output').textContent=quality.value+'%'
+ go.innerHTML=actions[mode]+(files.length?' '+files.length:'')+' '+(files.length===1?'image':'images')+' <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>'
+}
+function setMode(i){
+ note.textContent="";mode=i; tabs.forEach((t,j)=>{t.classList.toggle('on',i===j);t.setAttribute('aria-pressed',i===j)})
+ //actions[i]+' your <em>images.</em>'
+ //['Switch between PNG, JPG and WebP right in your browser.','Adjust quality to reduce file size and compare the results.','Set a new width and keep the original proportions.'][i]
+ fmt.options[2].disabled=i===1
+ if(i===1){fmt.value='WebP';quality.value=70}
+ refresh()
+}
+tabs.forEach((t,i)=>t.onclick=()=>setMode(i));setMode(0)
+theme.onclick=()=>theme.innerHTML=document.body.classList.toggle('light')?'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>':'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>'
+theme.click();theme.click();fmt.onchange=quality.oninput=widthBox.oninput=()=>{note.textContent="";refresh()}
+document.querySelectorAll('.row button').forEach((t,i)=>t.onclick=()=>{
+ defaults();setMode(i===1?2:0);fmt.value=['WebP','JPG','PNG'][i];quality.value=i===0?80:90;widthBox.value=1080;refresh();note.textContent=['WebP · 80% quality','JPG · 1080 px wide','PNG · Original dimensions'][i]
+})
+browse.onclick=()=>picker.click()
+picker.onchange=()=>{add(picker.files);picker.value=''}
+document.ondragover=e=>e.preventDefault()
+drop.ondragover=()=>drop.classList.add('over')
+drop.ondragleave=()=>drop.classList.remove('over')
+document.ondrop=e=>{e.preventDefault();drop.classList.remove('over');if(!busy)add(e.dataTransfer.files)}
+const size=n=>Math.ceil(n/1000)+' KB'
+function add(list){
+ note.textContent=''
+ for(const f of list){
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>20971520||files.length>=20){note.textContent='Some files skipped. Choose up to 20 supported images, 20 MB each.';continue}
+ const el=document.createElement('div');el.className='file'
+ el.innerHTML='<img alt=""><span></span><a hidden>Download</a><button aria-label="Remove image"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>'
+ const [img,title,a,b]=el.children
+ img.src=URL.createObjectURL(f);title.textContent=f.name;const info=document.createElement('small');title.append(info);info.textContent=size(f.size)
+ const view=document.createElement('button');view.textContent='Compare';view.hidden=true;a.before(view)
+ const item={f,info,a,view,img};files.push(item);queue.append(el)
+ if(!current)current=item
+ img.onload=paint;img.onerror=()=>{info.textContent='Unreadable image';if(current===item)dimensions.textContent='Preview unavailable'}
+ img.tabIndex=0;img.setAttribute('role','button');img.alt='Preview '+f.name
+ img.onclick=()=>{current=item;paint()}
+ img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}}
+ b.onclick=()=>{URL.revokeObjectURL(img.src);if(a.download)URL.revokeObjectURL(a.href);files.splice(files.indexOf(item),1);if(current===item)current=files[0];el.remove();note.textContent='';refresh()}
+ }
+ refresh()
+}
+go.onclick=async()=>{
+ if(!limit.reportValidity())return
+ if(!files.length){note.textContent='Choose images, then press '+actions[mode]+' again.';picker.click();return}
+ if(mode===2&&!widthBox.value){widthBox.focus();return}
+ if(mode===2&&!widthBox.reportValidity())return
+ note.textContent='Processing…';busy=true;document.querySelectorAll('button,input,select').forEach(x=>x.disabled=true)
+ batchProgress.hidden=false;batchProgress.max=files.length;batchProgress.value=0;zipAll.hidden=true;let done=0
+ for(const item of files){const {f,info,a,view,img}=item;item.blob=null;note.textContent="Processing "+(batchProgress.value+1)+" of "+files.length
+ let pic
+ try{
+ if(a.download)URL.revokeObjectURL(a.href);a.hidden=view.hidden=true
+ info.textContent='Processing…'
+ pic=await createImageBitmap(f)
+ const swap=angle%180!==0,W=swap?pic.height:pic.width,H=swap?pic.width:pic.height
+ const ratio=+crop.value||W/H, cw=Math.min(W,H*ratio),ch=cw/ratio
+ let x=mode===2?+widthBox.value:Math.max(1,Math.round(cw)),y=Math.max(1,Math.round(x/ratio))
+ if(x*y>32000000||Math.max(x,y)>16384)throw Error('Output too large. Reduce the width.')
+ const canvas=document.createElement('canvas'),ext=fmt.value.toLowerCase(),type='image/'+(ext==='jpg'?'jpeg':ext)
+ const localEncode=['avif','tiff','bmp'].includes(ext)
+ const encode=async level=>{
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,localEncode?'image/png':type,level/100))
+ if(!blob)throw Error('Encoding failed')
+ if(localEncode){
+ const response=await fetch('/encode/'+ext+'?q='+level,{method:'POST',body:blob})
+ if(!response.ok)throw Error('Local encoder failed')
+ return response.blob()
+ }
+ if(blob.type!==type)throw Error('Format unavailable in this browser.')
+ return blob
+ }
+ let blob, max=+limit.value*1000
+ while(true){
+ canvas.width=x;canvas.height=y;const ctx=canvas.getContext('2d')
+ if(['jpg','bmp'].includes(ext)){ctx.fillStyle='white';ctx.fillRect(0,0,x,y)}
+ ctx.save();ctx.imageSmoothingQuality='high';ctx.translate(x/2,y/2);ctx.scale(x/cw,y/ch);ctx.rotate(angle*Math.PI/180);ctx.drawImage(pic,-pic.width/2,-pic.height/2);ctx.restore()
+ if(stamp.value){ctx.font='bold '+Math.max(1,Math.round(Math.min(x,y)*.05))+'px Arial';ctx.textAlign='right';ctx.fillStyle='#ffffffdf';ctx.shadowColor='#000';ctx.shadowBlur=4;ctx.fillText(stamp.value,x*.96,y*.94,x*.9)}
+ let hi=+quality.value
+ blob=await encode(hi)
+ if(!max||blob.size<=max)break
+ let lo=Math.min(hi,15),best=await encode(lo)
+ if(best.size<=max){
+ while(hi-lo>1){const mid=Math.floor((lo+hi)/2),trial=await encode(mid);if(trial.size<=max){best=trial;lo=mid}else hi=mid}
+ blob=best;break
+ }
+ if(mode===2||x<=32)throw Error('Increase the KB limit or reduce the width.')
+ x=Math.max(1,Math.floor(x*Math.min(.85,Math.sqrt(max/best.size)*.95)));y=Math.max(1,Math.round(x/ratio))
+ }
+ a.download=f.name.replace(/\.[^.]+$/,'')+'-forge.'+ext;item.blob=blob;a.href=URL.createObjectURL(blob);a.hidden=false
+ info.textContent=x+' × '+y+' · '+ext+' · '+size(f.size)+' → '+size(blob.size);done++
+ view.hidden=['bmp','tiff'].includes(ext)||ext==='avif'&&!('ImageDecoder' in window)
+ view.onclick=()=>{beforePic.src=img.src;afterPic.src=a.href;details.textContent=info.textContent;divider.value=50;slide();$('.stage').style.aspectRatio=x+'/'+y;$('.stage').style.width='min(100%, '+(55*x/y)+'vh)';compareBox.showModal()}
+ }catch(e){info.textContent=e.message}finally{pic?.close();batchProgress.value++}
+ }
+ syncZip();if(done)recordJob(actions[mode]+' · '+done+' of '+files.length+' images · '+fmt.value);note.textContent=done+' of '+files.length+' ready. Download from the filmstrip.'
+ busy=false;document.querySelectorAll('button,input,select').forEach(x=>x.disabled=false)
+}
+</script></html>
+<!--ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
