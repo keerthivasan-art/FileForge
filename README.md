@@ -1,6 +1,6 @@
 # FileForge — Printroom
 
-**Day 05 of 30 · Keerthivasan A**
+**FileForge by · Keerthivasan A**
 
 FileForge is an offline image and PDF toolkit with English and Tamil OCR. Resize a photo for an application, combine documents, or extract printed text without uploading files to a service.
 
